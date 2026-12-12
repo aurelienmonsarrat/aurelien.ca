@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>info et oeuvres recentes</title>
+    
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #fffaf4;
+        color: #1a1a1a;
+        margin: 0;
+        padding: 40px 20px 100px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    h1 {
+        margin-bottom: 30px;
+        font-weight: 300;
+        letter-spacing: 1px;
+        color: #111111;
+    }
+      /* Grille Tabloïd (2 colonnes) */
+    .menu-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        width: 100%;
+        max-width: 800px;
+    }
+
+    /* Passage à 1 colonne sur tout petit écran (mobile) */
+    @media (max-width: 500px) {
+        .menu-list {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Carte cliquable avec titre en haut et image en dessous */
+    .menu-link {
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        background-color: transparent;
+        transition: transform 0.2s;
+    }
+
+    .menu-link:hover {
+        transform: translateY(-0px);
+    }
+
+    /* Titre en noir, placé 10px au-dessus de l'image */
+    .menu-link span {
+        order: 1; /* Force le titre à s'afficher avant l'image */
+        margin-bottom: 10px;
+        color: #1a1a1a;
+        font-size: 1.2em;
+        text-align: center;
+    }
+
+    /* Image ou vidéo placée sous le titre */
+    .menu-thumb {
+        order: 2; /* Force l'image à s'afficher sous le titre */
+        width: 100%;
+        aspect-ratio: 4 / 3; /* Format rectangulaire (mets "1 / 1" pour un carré) */
+        object-fit: cover;
+        border-radius: 8px;
+        background-color: #222222;
+    }
+
+
+    /* Grille Tabloïd (Max 3 images de large) */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        max-width: 800px;
+        width: 100%;
+        margin-bottom: 40px;
+    }
+    @media (max-width: 768px) {
+        .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 430px) {
+        .gallery-grid { grid-template-columns: 1fr; }
+    }
+    .gallery-item img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+        transition: transform 0.2s;
+        display: block;
+    }
+    .gallery-item img:hover {
+        transform: scale(1.0);
+    }
+    /* Affichage Texte */
+    .text-box {
+        padding: 25px;
+        max-width: 800px;
+        width: 100%;
+        margin-bottom: 40px;
+        white-space: pre-wrap;
+        line-height: 1.6;
+        font-size: 1.05em;
+        color: #1a1a1a;
+    }
+    /* Affichage Vidéos MP4 vertical avec espace */
+    .video-list {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        max-width: 800px;
+        width: 100%;
+        align-items: center;
+    }
+    .video-list video {
+        max-height: 500px;
+        width: 75%;
+        background: #ffffff;
+    }
+    /* Vue Photo Plein Écran */
+    .photo-viewer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        max-width: 1200px;
+        margin-top: 20px;
+    }
+    .photo-viewer img {
+        max-height: 78vh;
+        max-width: 80vw;
+        border-radius: 6px;
+    }
+    .nav-arrow {
+        font-size: 3em;
+        font-weight: 200;
+        color: #bbbbbb;
+        text-decoration: none;
+        padding: 10px 20px;
+        user-select: none;
+        transition: color 0.2s;
+    }
+    .nav-arrow:hover {
+        color: #888888;
+    }
+    /* Conteneur qui épouse la largeur exacte de l'image */
+.photo-center {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Aligne le titre sur le bord droit de l'image */
+}
+
+    /* Titre 10px sous l'image, aligné à droite vers le centre */
+.photo-title {
+    margin-top: 10px;
+    text-align: right;
+    background: transparent;
+    font-size: 1em;
+    color: #222222;
+}
+    
+    .btn-bottom-right {
+        position: fixed;
+        bottom: 20px;
+        right: 25px;
+        color: #555555;
+        padding: 10px 22px;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+    }
+    .btn-bottom-right:hover {
+        background-color: #cccccc;
+    }
+</style>
+
+</head>
+<body>
+    <h1>info et oeuvres recentes</h1>
+    <div class="text-box">Born in Sherbrooke in 1982, I currently live and work in Montreal. My work has been featured in solo exhibitions at Galerie Lilian Rodriguez (curated by Réal Lussier) and in various group shows across Montreal, including at Centre des arts actuels Skol. I also worked as a studio assistant for artists Harold Klunder, Louis Fortier, and Bill Vorn.
+
+I paint to share the joy of painting and to surprise the viewer. I developed my own technique on mosquito screen using controlled light. As the light slowly changes, shadows appear and disappear behind the mesh.
+
+For inquiries: amonsarrat@hotmail.com
+
+</div>
+<div class="video-list">
+
+                <video autoplay muted loop playsinline preload="auto">
+                    <source src="1 info et oeuvres recentes/1 a2_1726x_1266y_6000ms.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la lecture vidéo.
+                </video>
+
+                <video autoplay muted loop playsinline preload="auto">
+                    <source src="1 info et oeuvres recentes/c1_1646x_1258y_6000ms.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la lecture vidéo.
+                </video>
+
+                <video autoplay muted loop playsinline preload="auto">
+                    <source src="1 info et oeuvres recentes/i1_1536x_1168y_6000ms.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la lecture vidéo.
+                </video>
+
+                <video autoplay muted loop playsinline preload="auto">
+                    <source src="1 info et oeuvres recentes/k1_1360x_1038y_6000ms.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la lecture vidéo.
+                </video>
+
+                <video autoplay muted loop playsinline preload="auto">
+                    <source src="1 info et oeuvres recentes/m1_1676x_1236y_6000ms.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la lecture vidéo.
+                </video>
+
+                <video autoplay muted loop playsinline preload="auto">
+                    <source src="1 info et oeuvres recentes/q1_1520x_1252y_6000ms.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la lecture vidéo.
+                </video>
+
+                <video autoplay muted loop playsinline preload="auto">
+                    <source src="1 info et oeuvres recentes/u1_1564x_1154y_6000ms.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la lecture vidéo.
+                </video>
+</div>
+
+    <a class="btn-bottom-right" href="index.html">Menu</a>
+</body>
+</html>

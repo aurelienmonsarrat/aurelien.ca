@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurélien Monsarrat — Peinture sur moustiquaire</title>
+    <meta name="description" content="Portfolio d'Aurélien Monsarrat : peinture sur moustiquaire explorant la transparence et les jeux d'ombre et de lumière. Découvrez mes œuvres en images et vidéos.">
+    
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #fffaf4;
+        color: #1a1a1a;
+        margin: 0;
+        padding: 40px 20px 100px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    h1 {
+        margin-bottom: 30px;
+        font-weight: 300;
+        letter-spacing: 1px;
+        color: #111111;
+    }
+      /* Grille Tabloïd (2 colonnes) */
+    .menu-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        width: 100%;
+        max-width: 800px;
+    }
+
+    /* Passage à 1 colonne sur tout petit écran (mobile) */
+    @media (max-width: 500px) {
+        .menu-list {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Carte cliquable avec titre en haut et image en dessous */
+    .menu-link {
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        background-color: transparent;
+        transition: transform 0.2s;
+    }
+
+    .menu-link:hover {
+        transform: translateY(-0px);
+    }
+
+    /* Titre en noir, placé 10px au-dessus de l'image */
+    .menu-link span {
+        order: 1; /* Force le titre à s'afficher avant l'image */
+        margin-bottom: 10px;
+        color: #1a1a1a;
+        font-size: 1.2em;
+        text-align: center;
+    }
+
+    /* Image ou vidéo placée sous le titre */
+    .menu-thumb {
+        order: 2; /* Force l'image à s'afficher sous le titre */
+        width: 100%;
+        aspect-ratio: 4 / 3; /* Format rectangulaire (mets "1 / 1" pour un carré) */
+        object-fit: cover;
+        border-radius: 8px;
+        background-color: #222222;
+    }
+
+
+    /* Grille Tabloïd (Max 3 images de large) */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        max-width: 800px;
+        width: 100%;
+        margin-bottom: 40px;
+    }
+    @media (max-width: 768px) {
+        .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 430px) {
+        .gallery-grid { grid-template-columns: 1fr; }
+    }
+    .gallery-item img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+        transition: transform 0.2s;
+        display: block;
+    }
+    .gallery-item img:hover {
+        transform: scale(1.0);
+    }
+    /* Affichage Texte */
+    .text-box {
+        padding: 25px;
+        max-width: 800px;
+        width: 100%;
+        margin-bottom: 40px;
+        white-space: pre-wrap;
+        line-height: 1.6;
+        font-size: 1.05em;
+        color: #1a1a1a;
+    }
+    /* Affichage Vidéos MP4 vertical avec espace */
+    .video-list {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        max-width: 800px;
+        width: 100%;
+        align-items: center;
+    }
+    .video-list video {
+        max-height: 500px;
+        width: 75%;
+        background: #ffffff;
+    }
+    /* Vue Photo Plein Écran */
+    .photo-viewer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        max-width: 1200px;
+        margin-top: 20px;
+    }
+    .photo-viewer img {
+        max-height: 78vh;
+        max-width: 80vw;
+        border-radius: 6px;
+    }
+    .nav-arrow {
+        font-size: 3em;
+        font-weight: 200;
+        color: #bbbbbb;
+        text-decoration: none;
+        padding: 10px 20px;
+        user-select: none;
+        transition: color 0.2s;
+    }
+    .nav-arrow:hover {
+        color: #888888;
+    }
+    /* Conteneur qui épouse la largeur exacte de l'image */
+.photo-center {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Aligne le titre sur le bord droit de l'image */
+}
+
+    /* Titre 10px sous l'image, aligné à droite vers le centre */
+.photo-title {
+    margin-top: 10px;
+    text-align: right;
+    background: transparent;
+    font-size: 1em;
+    color: #222222;
+}
+    
+    .btn-bottom-right {
+        position: fixed;
+        bottom: 20px;
+        right: 25px;
+        color: #555555;
+        padding: 10px 22px;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+    }
+    .btn-bottom-right:hover {
+        background-color: #cccccc;
+    }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Aurélien Monsarrat",
+    "jobTitle": "Artiste visuel",
+    "description": "Pratique artistique autour de la peinture sur moustiquaire, explorant la transparence et les jeux d'ombre et de lumière.",
+    "knowsAbout": [
+      "Peinture sur moustiquaire",
+      "Ombre et lumière",
+      "Art contemporain",
+      "Arts visuels",
+      "Transparence"
+    ]
+  }
+}
+</script>
+
+</head>
+<body>
+    <h1>aurelien monsarrat</h1>
+    <div class="menu-list">
+        <a class="menu-link" href="1 info et oeuvres recentes.html"><span>info et oeuvres recentes</span><video class="menu-thumb" src="1 info et oeuvres recentes/1 a2_1726x_1266y_6000ms.mp4#t=0.1" muted preload="metadata" playsinline></video></a>
+<a class="menu-link" href="2 intimité 2025-2026.html"><span>intimité 2025-2026</span><video class="menu-thumb" src="2 intimité 2025-2026/1 veux-tu me coller 2025.mp4#t=0.1" muted preload="metadata" playsinline></video></a>
+<a class="menu-link" href="3 politique 2024-2025.html"><span>politique 2024-2025</span><video class="menu-thumb" src="3 politique 2024-2025/1 n1_1400x_1090y_6000ms.mp4#t=0.1" muted preload="metadata" playsinline></video></a>
+<a class="menu-link" href="4 transparences 2022-2024.html"><span>transparences 2022-2024</span><img class="menu-thumb" src="4 transparences 2022-2024/1 coco 2022.png" alt=""></a>
+<a class="menu-link" href="5 bas relief en peinture a l&#x27;huile 2017.html"><span>bas relief en peinture a l&#x27;huile 2017</span><img class="menu-thumb" src="5 bas relief en peinture a l&#x27;huile 2017/1 la fuite 2017.jpg" alt=""></a>
+<a class="menu-link" href="6 paysages 2017-2019.html"><span>paysages 2017-2019</span><img class="menu-thumb" src="6 paysages 2017-2019/1 soleil mouvant 2017.jpg" alt=""></a>
+<a class="menu-link" href="7 portraits 2016-2019.html"><span>portraits 2016-2019</span><img class="menu-thumb" src="7 portraits 2016-2019/1baiser 2016.jpg" alt=""></a>
+<a class="menu-link" href="8 oeuvres scolaires 2010-2011.html"><span>oeuvres scolaires 2010-2011</span><img class="menu-thumb" src="8 oeuvres scolaires 2010-2011/1 ville 2011.jpg" alt=""></a>
+<a class="menu-link" href="9 dessins sur draps 2006-2007.html"><span>dessins sur draps 2006-2007</span><img class="menu-thumb" src="9 dessins sur draps 2006-2007/1 le concert 2006.jpg" alt=""></a>
+
+    </div>
+</body>
+</html>
